@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Contact Me</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI";
+        margin: 0;
+        background: linear-gradient(135deg, #0a192f, #020c1b);
+        color: #ccd6f6;
+      }
+
+      .navbar {
+        background: #020c1b;
+        color: #4fc3f7;
+        text-align: center;
+        padding: 15px;
+        font-size: 20px;
+        border-bottom: 1px solid #112240;
+      }
+
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 85vh;
+      }
+
+      .card {
+        background: #112240;
+        padding: 30px;
+        width: 350px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        box-shadow: 0 0 15px #4fc3f7;
+      }
+
+      h1 {
+        text-align: center;
+        color: #4fc3f7;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 10px;
+        border: 1px solid #233554;
+        background: #0a192f;
+        color: white;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #4fc3f7;
+        box-shadow: 0 0 5px #4fc3f7;
+        outline: none;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #4fc3f7;
+        color: #020c1b;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        box-shadow: 0 0 10px #4fc3f7;
+      }
+
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #4fc3f7;
+        text-decoration: none;
+        font-weight: bold;
+      }
+    </style>
+
+    <script>
+      function checkForm() {
+        var name = document.forms["contactForm"]["fullname"].value;
+        var email = document.forms["contactForm"]["email"].value;
+        var country = document.forms["contactForm"]["country"].value;
+        var comments = document.forms["contactForm"]["comments"].value;
+
+        if (name == "" || email == "" || country == "" || comments == "") {
+          alert("Please fill in all fields!");
+          return false;
+        }
+
+        alert("Message sent successfully 🚀");
+        return true;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="navbar">Contact Me</div>
+
+    <div class="container">
+      <div class="card">
+        <h1>Get In Touch</h1>
+
+        <form name="contactForm" onsubmit="return checkForm();">
+          <label>Full Name</label>
+          <input type="text" name="fullname" placeholder="Enter your name" />
+
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Enter your email" />
+
+          <label>Country</label>
+          <input type="text" name="country" placeholder="Your country" />
+
+          <label>Message</label>
+          <textarea name="comments" placeholder="Write your message"></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+
+        <a href="index.html" class="back">⬅ Back to Home</a>
+      </div>
+    </div>
+  </body>
+</html>
